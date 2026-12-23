@@ -1,0 +1,47 @@
+{
+  "repo": "unsloth/DeepSeek-R1-0528-GGUF",
+  "sha": "72f5d5bd7f0821bc0be039b094cc1501bdbf232a",
+  "files": [
+    {
+      "rfilename": "UD-IQ1_S/DeepSeek-R1-0528-UD-IQ1_S-00001-of-00004.gguf",
+      "blobId": "ac4d913d29ca0c4cae538d7225d4ea978bcd3e11",
+      "size": 49768476064,
+      "lfs": {
+        "sha256": "8bfb1a578944acef25ce91e8beb0f68e41179f6f7a0ea84a6d60b7a1086b791e",
+        "size": 49768476064,
+        "pointerSize": 136
+      }
+    },
+    {
+      "rfilename": "UD-IQ1_S/DeepSeek-R1-0528-UD-IQ1_S-00002-of-00004.gguf",
+      "blobId": "fdd9b02c4e003a50a5a1c8c78531d4920833c552",
+      "size": 48568885664,
+      "lfs": {
+        "sha256": "35cdf77e6631e78a77e07dd9b59f1412f8fd940fd7c39f4ad970634b5c1f67ee",
+        "size": 48568885664,
+        "pointerSize": 136
+      }
+    },
+    {
+      "rfilename": "UD-IQ1_S/DeepSeek-R1-0528-UD-IQ1_S-00003-of-00004.gguf",
+      "blobId": "4a83be8dcddb9fd9cdc19d68a82a8b1769e6cc37",
+      "size": 49564076576,
+      "lfs": {
+        "sha256": "8e4541c75c316b86cdbcdd4ae685dc8eba0f6128ec11b3902a5aa43388804b8b",
+        "size": 49564076576,
+        "pointerSize": 136
+      }
+    },
+    {
+      "rfilename": "UD-IQ1_S/DeepSeek-R1-0528-UD-IQ1_S-00004-of-00004.gguf",
+      "blobId": "fa1f93c7b816a53973fbf35253f04a13c22d5038",
+      "size": 37585233984,
+      "lfs": {
+        "sha256": "040caf215dea754a48cea4f283ceeb47d5fbd5cbeea6f378e4ed3be9aa2d3534",
+        "size": 37585233984,
+        "pointerSize": 136
+      }
+    }
+  ],
+  "license": "mit"
+}

@@ -1,0 +1,700 @@
+[
+  {
+    "repo": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF",
+    "sha": "ebb2015119c907b064c512bf053e945850b5875f",
+    "license": "apache-2.0",
+    "params": null,
+    "arch": null,
+    "files": [
+      {
+        "rfilename": "qwen2.5-coder-0.5b-instruct-q3_k_m.gguf",
+        "blobId": "2df35dcb31cf723722479314cd1fce9a60bae09c",
+        "size": 432041856,
+        "lfs": {
+          "sha256": "dea21a75164dc20bf27fc983f3ef00cb99afb6f935311e19ef442a84deaa0a96",
+          "size": 432041856,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
+        "blobId": "950ad865ccb1a7a0f30a578037df731752d7e194",
+        "size": 491400064,
+        "lfs": {
+          "sha256": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+          "size": 491400064,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "qwen2.5-coder-0.5b-instruct-q5_k_m.gguf",
+        "blobId": "12f3c77a7062d62ec59928c5cc67bc05867b20bc",
+        "size": 522186624,
+        "lfs": {
+          "sha256": "7f6a0b1670c9fff2cccbf8746dff19bb9c023708c8ca7702e4d49805985ecbac",
+          "size": 522186624,
+          "pointerSize": 134
+        }
+      }
+    ]
+  },
+  {
+    "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF",
+    "sha": "f86cb2c1fa58255f8052cc32aeede1b7482d4361",
+    "license": "apache-2.0",
+    "params": null,
+    "arch": null,
+    "files": [
+      {
+        "rfilename": "qwen2.5-coder-1.5b-instruct-q3_k_m.gguf",
+        "blobId": "46dae7afcef0dab1e7fce18ea3c254ed715bdf7b",
+        "size": 924456000,
+        "lfs": {
+          "sha256": "d281a3a0010df03c8a0e3ffebd7f9444a95244fb518f132c5475e4b48d9adb5e",
+          "size": 924456000,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+        "blobId": "fd69246985bc9ee8451624c55d3118e9f5251a1c",
+        "size": 1117320768,
+        "lfs": {
+          "sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+          "size": 1117320768,
+          "pointerSize": 135
+        }
+      },
+      {
+        "rfilename": "qwen2.5-coder-1.5b-instruct-q5_k_m.gguf",
+        "blobId": "b1c22cee9517936ac5e674f13994048e5c756c6a",
+        "size": 1285494336,
+        "lfs": {
+          "sha256": "f15d02e8e51a5c6f9448b972819acfa66aee4d8bb7d881a8b8ba3d90da08ef09",
+          "size": 1285494336,
+          "pointerSize": 135
+        }
+      }
+    ]
+  },
+  {
+    "repo": "Qwen/Qwen2.5-Coder-3B-Instruct-GGUF",
+    "sha": "f74adce6aa16316c625447af059dbebe4983757c",
+    "license": "other",
+    "params": null,
+    "arch": null,
+    "files": [
+      {
+        "rfilename": "qwen2.5-coder-3b-instruct-q3_k_m.gguf",
+        "blobId": "d63179d1836842320590b9ee8050843b97332552",
+        "size": 1724178880,
+        "lfs": {
+          "sha256": "fc3937db7dda9d9ef68ce1f63b5a84ac850ec3c07578461d645e5a88509348e3",
+          "size": 1724178880,
+          "pointerSize": 135
+        }
+      },
+      {
+        "rfilename": "qwen2.5-coder-3b-instruct-q4_k_m.gguf",
+        "blobId": "e57e47b88790d69a15dfb25e1a7d0da0f604f5c4",
+        "size": 2104932800,
+        "lfs": {
+          "sha256": "724fb256bec1ff062b2f65e4569e871ad2e95ab2a3989723d1769c54294730b7",
+          "size": 2104932800,
+          "pointerSize": 135
+        }
+      },
+      {
+        "rfilename": "qwen2.5-coder-3b-instruct-q5_k_m.gguf",
+        "blobId": "0b3e4b0faac7ca7244914fad3a4b95d76281ff3b",
+        "size": 2438740416,
+        "lfs": {
+          "sha256": "eb863f2a1a9b67e33bbf2dad98ea09c03b71c8052aeb4835171cf6f7a7a12db4",
+          "size": 2438740416,
+          "pointerSize": 135
+        }
+      }
+    ]
+  },
+  {
+    "repo": "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF",
+    "sha": "13fb94bfda8c8cf22497dc57b78f391a9acb426a",
+    "license": "apache-2.0",
+    "params": null,
+    "arch": null,
+    "files": [
+      {
+        "rfilename": "qwen2.5-coder-7b-instruct-q3_k_m.gguf",
+        "blobId": "ebb5497383d10c1267e90ddf610de33548d937f8",
+        "size": 3808391104,
+        "lfs": {
+          "sha256": "ff5c64615cf8a44651d208e9d8da1f753feefc21605e6c1ee67957aa77257c3c",
+          "size": 3808391104,
+          "pointerSize": 135
+        }
+      },
+      {
+        "rfilename": "qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+        "blobId": "2543d9eb4f39c19ea6b07e3854b561e96921c654",
+        "size": 4683073536,
+        "lfs": {
+          "sha256": "509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+          "size": 4683073536,
+          "pointerSize": 135
+        }
+      },
+      {
+        "rfilename": "qwen2.5-coder-7b-instruct-q5_k_m.gguf",
+        "blobId": "108fb3fbd22493b085bce30a62306985cd21036d",
+        "size": 5444831232,
+        "lfs": {
+          "sha256": "586844eac4d6d6321689f0192c8aa8e69cd8625974a5cc2d925b1a03366e4d16",
+          "size": 5444831232,
+          "pointerSize": 135
+        }
+      }
+    ]
+  },
+  {
+    "repo": "Qwen/Qwen2.5-Coder-14B-Instruct-GGUF",
+    "sha": "d0a692ef765eefbf2fabb130b3cb2e8917e3d225",
+    "license": "apache-2.0",
+    "params": null,
+    "arch": null,
+    "files": [
+      {
+        "rfilename": "qwen2.5-coder-14b-instruct-q3_k_m.gguf",
+        "blobId": "4090bd439e39e17b1834aefafde302a055ddec74",
+        "size": 7339203968,
+        "lfs": {
+          "sha256": "93b69ebf2883dcd4d8fa0ebd4b4589ae0f3eedc721ac391a46d36d90762f4640",
+          "size": 7339203968,
+          "pointerSize": 135
+        }
+      },
+      {
+        "rfilename": "qwen2.5-coder-14b-instruct-q4_k_m.gguf",
+        "blobId": "7ed87e134990fd86d034103a348268a28250db09",
+        "size": 8988110272,
+        "lfs": {
+          "sha256": "c1e659736d89ac1065fb495330fb824d94001974a4bfa78e7270e43476a8d940",
+          "size": 8988110272,
+          "pointerSize": 135
+        }
+      },
+      {
+        "rfilename": "qwen2.5-coder-14b-instruct-q5_k_m.gguf",
+        "blobId": "29b66f80c25ea10f9e8625876914f0d3f617a419",
+        "size": 10508873152,
+        "lfs": {
+          "sha256": "98ab25e0132e3f1e6d3554e1b64de2b5021908819b740d9c208430117e49a775",
+          "size": 10508873152,
+          "pointerSize": 136
+        }
+      }
+    ]
+  },
+  {
+    "repo": "Qwen/Qwen2.5-Coder-32B-Instruct-GGUF",
+    "sha": "9d3053fce650fe1cdbdb75998c2a87add9d178ef",
+    "license": "apache-2.0",
+    "params": null,
+    "arch": null,
+    "files": [
+      {
+        "rfilename": "qwen2.5-coder-32b-instruct-q3_k_m.gguf",
+        "blobId": "9bccb3657ec04ab1b47cee7363d275b666a9e84b",
+        "size": 15935047872,
+        "lfs": {
+          "sha256": "bb2959545d91a8e9b8b25f3eae3bd5f4831cc59a71494bfab56d29f3fb2bd086",
+          "size": 15935047872,
+          "pointerSize": 136
+        }
+      },
+      {
+        "rfilename": "qwen2.5-coder-32b-instruct-q4_k_m.gguf",
+        "blobId": "e79b4b62111ef14013d56f6e191c2ba289733c7c",
+        "size": 19851335872,
+        "lfs": {
+          "sha256": "4d64b316b5e6319d9613e0d97935d9ebd631fc7e334da400d00085eca749d085",
+          "size": 19851335872,
+          "pointerSize": 136
+        }
+      },
+      {
+        "rfilename": "qwen2.5-coder-32b-instruct-q5_k_m.gguf",
+        "blobId": "aa08b26b9122490c6cac96267de15190f9bb8e1b",
+        "size": 23262156992,
+        "lfs": {
+          "sha256": "67f5470b8d17b37fb49e76ad797dd6eda93997499c3031aa33a6ac3f77804668",
+          "size": 23262156992,
+          "pointerSize": 136
+        }
+      }
+    ]
+  },
+  {
+    "repo": "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF",
+    "sha": "b17cb02dd882d5b6ab62fc777ad2995f19668350",
+    "license": "apache-2.0",
+    "params": null,
+    "arch": null,
+    "files": [
+      {
+        "rfilename": "Qwen3-Coder-30B-A3B-Instruct-Q3_K_M.gguf",
+        "blobId": "086ed6c7599fbbac7c85d19058263140f24fb79c",
+        "size": 14711850144,
+        "lfs": {
+          "sha256": "30c83da425db2324444b6a6cecaf4c410038a2ec73a78de2436879dc0316a371",
+          "size": 14711850144,
+          "pointerSize": 136
+        }
+      },
+      {
+        "rfilename": "Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf",
+        "blobId": "bcb6e049df36a193357fc3974eb6fac2e4e94361",
+        "size": 18556689568,
+        "lfs": {
+          "sha256": "fadc3e5f8d42bf7e894a785b05082e47daee4df26680389817e2093056f088ad",
+          "size": 18556689568,
+          "pointerSize": 136
+        }
+      },
+      {
+        "rfilename": "Qwen3-Coder-30B-A3B-Instruct-Q5_K_M.gguf",
+        "blobId": "32f05beab2a6f469f4a419abc216586f4b6df1c4",
+        "size": 21725584544,
+        "lfs": {
+          "sha256": "4b78837bbec5ee248e4a5642bf608b6793721af41b92589e40c8da0bce58b907",
+          "size": 21725584544,
+          "pointerSize": 136
+        }
+      },
+      {
+        "rfilename": "Qwen3-Coder-30B-A3B-Instruct-UD-IQ2_XXS.gguf",
+        "blobId": "bd3165c1055217bca5b08bc768559d7eb50adf56",
+        "size": 10333691040,
+        "lfs": {
+          "sha256": "51d0a284dc26f11102032b7aa8eca28619b8c399478afc5a0ab7180cd711bf13",
+          "size": 10333691040,
+          "pointerSize": 136
+        }
+      },
+      {
+        "rfilename": "Qwen3-Coder-30B-A3B-Instruct-UD-Q3_K_XL.gguf",
+        "blobId": "481f7ac4028193a3db2ba2e02692fa965d2d04dc",
+        "size": 13806312608,
+        "lfs": {
+          "sha256": "69cd7578d77dffc0b17e34bad9ef998d08ae0e20ccceef21bad4e7eb3d8c553b",
+          "size": 13806312608,
+          "pointerSize": 136
+        }
+      }
+    ]
+  },
+  {
+    "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "sha": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "license": "apache-2.0",
+    "params": null,
+    "arch": null,
+    "files": [
+      {
+        "rfilename": "MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf",
+        "blobId": "c0a0f14aa6cf88a6dca375a4bbf01a28041b3497",
+        "size": 240357440,
+        "lfs": {
+          "sha256": "6105d5449d575c797247cd624b72fe8c36f5507d371285ce1036a902edb8b4ca",
+          "size": 240357440,
+          "pointerSize": 134
+        }
+      }
+    ]
+  },
+  {
+    "repo": "unsloth/gpt-oss-20b-GGUF",
+    "sha": "d449b42d93e1c2c7bda5312f5c25c8fb91dfa9b4",
+    "license": "apache-2.0",
+    "params": null,
+    "arch": "gpt_oss",
+    "files": [
+      {
+        "rfilename": "gpt-oss-20b-Q3_K_M.gguf",
+        "blobId": "b04e9a232655987a23997ca263fccc7da76ec25c",
+        "size": 11506103488,
+        "lfs": {
+          "sha256": "bc02b57e05cfef36b1f6f4a952666a76b26838f8cf431412cb0cd19f41cf8040",
+          "size": 11506103488,
+          "pointerSize": 136
+        }
+      },
+      {
+        "rfilename": "gpt-oss-20b-Q4_K_M.gguf",
+        "blobId": "132e1d5c25298009164d1ebe2d791b3b63082f78",
+        "size": 11624759488,
+        "lfs": {
+          "sha256": "c27536640e410032865dc68781d80a08b98f8db5e93575919af8ccc0568aeb4f",
+          "size": 11624759488,
+          "pointerSize": 136
+        }
+      },
+      {
+        "rfilename": "gpt-oss-20b-Q5_K_M.gguf",
+        "blobId": "ddce211e5897e0e3be1058da3a435f6bf307f19a",
+        "size": 11717357248,
+        "lfs": {
+          "sha256": "9c3814533c5b4c84d42b5dce4376bbdfd7227e990b8733a3a1c4f741355b3e75",
+          "size": 11717357248,
+          "pointerSize": 136
+        }
+      }
+    ]
+  },
+  {
+    "repo": "unsloth/Qwen3.5-9B-GGUF",
+    "sha": "3885219b6810b007914f3a7950a8d1b469d598a5",
+    "license": "apache-2.0",
+    "params": null,
+    "arch": null,
+    "files": [
+      {
+        "rfilename": "Qwen3.5-9B-Q3_K_M.gguf",
+        "blobId": "42a130bef65f70fd982713254cbc3ec0f0d87f03",
+        "size": 4673643744,
+        "lfs": {
+          "sha256": "8fed90306e4f019e2bf35f3766470b7bc59ea1a9dae00f5ceb20b43cb5514393",
+          "size": 4673643744,
+          "pointerSize": 135
+        }
+      },
+      {
+        "rfilename": "Qwen3.5-9B-Q4_K_M.gguf",
+        "blobId": "111d9180ac190fcfea6f515887e3c1716ba1bba8",
+        "size": 5680522464,
+        "lfs": {
+          "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8",
+          "size": 5680522464,
+          "pointerSize": 135
+        }
+      },
+      {
+        "rfilename": "Qwen3.5-9B-Q5_K_M.gguf",
+        "blobId": "b490861460aea07fb664eeeb0125c8676a0ecd93",
+        "size": 6577841376,
+        "lfs": {
+          "sha256": "dc2a39aef291f91a9116ad214058da0d86eb648743a124bd8c333787c4b9c91c",
+          "size": 6577841376,
+          "pointerSize": 135
+        }
+      },
+      {
+        "rfilename": "Qwen3.5-9B-UD-IQ2_XXS.gguf",
+        "blobId": "1d26965118e3fa3a44efd68f93da80b75d059ecf",
+        "size": 3190613216,
+        "lfs": {
+          "sha256": "570ce2bbc92545cffbcb01df43cba59d86093dadc34c25da9f554d256bc70b91",
+          "size": 3190613216,
+          "pointerSize": 135
+        }
+      },
+      {
+        "rfilename": "Qwen3.5-9B-UD-Q3_K_XL.gguf",
+        "blobId": "58b35955d312de57895def1f962fe1ac1a3209cb",
+        "size": 5053834464,
+        "lfs": {
+          "sha256": "aae0879e1be99ce93f0d56217f8185a399e25ad68a8ebbc095f362706283062f",
+          "size": 5053834464,
+          "pointerSize": 135
+        }
+      }
+    ]
+  },
+  {
+    "repo": "unsloth/Devstral-Small-2507-GGUF",
+    "sha": "8d0c7eb7bf0142cc3b94c88450eddcc7720e4488",
+    "license": "apache-2.0",
+    "params": null,
+    "arch": "mistral3",
+    "files": [
+      {
+        "rfilename": "Devstral-Small-2507-Q3_K_M.gguf",
+        "blobId": "9fecbc94ab0960cba6c756578f3838e77d36febb",
+        "size": 11474091232,
+        "lfs": {
+          "sha256": "a94259d6cfef4757f208e908fea3b00430d33bf6c67f6a2ba0b3342ccedf1b5a",
+          "size": 11474091232,
+          "pointerSize": 136
+        }
+      },
+      {
+        "rfilename": "Devstral-Small-2507-Q4_K_M.gguf",
+        "blobId": "53137834b3454f69d3e23c840166d06589807598",
+        "size": 14333918432,
+        "lfs": {
+          "sha256": "5578b1cd0733b496cdb2d309d9a275de2ea31681793c8f05f70f3adfa65a26c4",
+          "size": 14333918432,
+          "pointerSize": 136
+        }
+      },
+      {
+        "rfilename": "Devstral-Small-2507-Q5_K_M.gguf",
+        "blobId": "08e19afcb08abac106f65a47eec48df0beb33620",
+        "size": 16763993312,
+        "lfs": {
+          "sha256": "f27744a8db83d609241b096d97bf27f98d236d7a3ff23e28790c7260909b9a64",
+          "size": 16763993312,
+          "pointerSize": 136
+        }
+      },
+      {
+        "rfilename": "Devstral-Small-2507-UD-IQ2_XXS.gguf",
+        "blobId": "2796c2fa67ed53538c5072ccbd75ad73f9b587bd",
+        "size": 6750911712,
+        "lfs": {
+          "sha256": "fa7c910d8ba1b60560c4ec10a05e9495f733236b374c945e049ad3da77755bc0",
+          "size": 6750911712,
+          "pointerSize": 135
+        }
+      },
+      {
+        "rfilename": "Devstral-Small-2507-UD-Q3_K_XL.gguf",
+        "blobId": "8aea329a225142c4b73e107ae36bd3463910e68a",
+        "size": 11850882272,
+        "lfs": {
+          "sha256": "86697a2157e0608169bab04fa9079de3498c5889d29bc6d10af647ec581e4ac2",
+          "size": 11850882272,
+          "pointerSize": 136
+        }
+      }
+    ]
+  },
+  {
+    "repo": "unsloth/Qwen3-Coder-Next-GGUF",
+    "sha": "ce09c67b53bc8739eef83fe67b2f5d293c270632",
+    "license": "apache-2.0",
+    "params": null,
+    "arch": null,
+    "files": [
+      {
+        "rfilename": "Qwen3-Coder-Next-Q3_K_M.gguf",
+        "blobId": "7f92035d16d69a75efd65e81d703a84576768d49",
+        "size": 38322487328,
+        "lfs": {
+          "sha256": "b12ec74934e548b3e9cb80d05660a9a6a5af1a2aec6fbf5f9e9b4a36626aee75",
+          "size": 38322487328,
+          "pointerSize": 136
+        }
+      },
+      {
+        "rfilename": "Qwen3-Coder-Next-Q4_K_M.gguf",
+        "blobId": "dfde9171e4197c91ef689a1b5fc6818a982c1cb3",
+        "size": 48528320544,
+        "lfs": {
+          "sha256": "9e6032d2f3b50a60f17ce8bf5a1d85c71af9b53b89c7978020ae7c660f29b090",
+          "size": 48528320544,
+          "pointerSize": 136
+        }
+      },
+      {
+        "rfilename": "Qwen3-Coder-Next-UD-IQ2_XXS.gguf",
+        "blobId": "22d875e7cf88ef6e906ffd48c91e6f9129ca9e8d",
+        "size": 23312490496,
+        "lfs": {
+          "sha256": "3d1e6849cce81818e39298da4a0405c1794e9058dd942a7722ffeaba208963f7",
+          "size": 23312490496,
+          "pointerSize": 136
+        }
+      },
+      {
+        "rfilename": "Qwen3-Coder-Next-UD-Q3_K_M.gguf",
+        "blobId": "a5eb6b2406d95c23f527006c2b13cbfd79c5bead",
+        "size": 35937513472,
+        "lfs": {
+          "sha256": "23f91c48f41dfed41ca47df54494e724f05a1a72693a17799bee31ce527d4d8f",
+          "size": 35937513472,
+          "pointerSize": 136
+        }
+      },
+      {
+        "rfilename": "Qwen3-Coder-Next-UD-Q3_K_XL.gguf",
+        "blobId": "0264285889c2c2eb48cb117ad9334109821d7a1c",
+        "size": 36282685440,
+        "lfs": {
+          "sha256": "91b928f28a2f4b76a0d9147f148311bfe8716ac8e495acc33eb7aace0ad76135",
+          "size": 36282685440,
+          "pointerSize": 136
+        }
+      },
+      {
+        "rfilename": "Qwen3-Coder-Next-UD-Q4_K_M.gguf",
+        "blobId": "0ecca21eee561f225dd977abcfafe0502753d292",
+        "size": 49301055488,
+        "lfs": {
+          "sha256": "3a47167ad1bf9e9a79f233f799588d54f85bc65644e72c19251165823e7ae612",
+          "size": 49301055488,
+          "pointerSize": 136
+        }
+      }
+    ]
+  },
+  {
+    "repo": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "sha": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+    "license": "mit",
+    "params": 763205315794,
+    "arch": "deepseek_v41",
+    "files": []
+  },
+  {
+    "repo": "Qwen/Qwen4-35B-A3B",
+    "sha": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+    "license": "apache-2.0",
+    "params": 56823261843,
+    "arch": "qwen4_moe",
+    "files": []
+  },
+  {
+    "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+    "sha": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
+    "license": "apache-2.0",
+    "params": 30532122624,
+    "arch": "qwen3_moe",
+    "files": []
+  },
+  {
+    "repo": "Qwen/Qwen3-Coder-Next",
+    "sha": "a7fbcb5c0e12d62a448eaa0e260346bf5dcc0feb",
+    "license": "apache-2.0",
+    "params": 79674391296,
+    "arch": "qwen3_next",
+    "files": []
+  },
+  {
+    "repo": "openai/gpt-oss-20b",
+    "sha": "6cee5e81ee83917806bbde320786a8fb61efebee",
+    "license": "apache-2.0",
+    "params": 20914757184,
+    "arch": "gpt_oss",
+    "files": []
+  },
+  {
+    "repo": "openai/gpt-oss-120b",
+    "sha": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+    "license": "apache-2.0",
+    "params": 116829156672,
+    "arch": "gpt_oss",
+    "files": []
+  },
+  {
+    "repo": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+    "sha": "ac9c66cc9b46af7306746a9250f23d47083d689e",
+    "license": "apache-2.0",
+    "params": 235093634560,
+    "arch": "qwen3_moe",
+    "files": []
+  },
+  {
+    "repo": "meta-llama/Llama-3.3-70B-Instruct",
+    "sha": "6f6073b423013f6a7d4d9f39144961bfbfbc386b",
+    "license": "llama3.3",
+    "params": 70553706496,
+    "arch": "llama",
+    "files": []
+  },
+  {
+    "repo": "meta-llama/Llama-3.1-405B-Instruct",
+    "sha": "be673f326cab4cd22ccfef76109faf68e41aa5f1",
+    "license": "llama3.1",
+    "params": 405853388800,
+    "arch": "llama",
+    "files": []
+  },
+  {
+    "repo": "mistralai/Codestral-22B-v0.1",
+    "sha": "28b1c1a51dabe9d86ca8c41420ada1984632498f",
+    "license": "other",
+    "params": 22247282688,
+    "arch": "mistral",
+    "files": []
+  },
+  {
+    "repo": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+    "sha": "602298b38fe326f77cfaa480a57cd0494aaf3bfb",
+    "license": "apache-2.0",
+    "params": 46702792704,
+    "arch": "mixtral",
+    "files": []
+  },
+  {
+    "repo": "mistralai/Devstral-Small-2507",
+    "sha": "bd165ab26cebbcc2eea2c4ecbfc07f3ac42b3c39",
+    "license": "apache-2.0",
+    "params": 23572403200,
+    "arch": "mistral",
+    "files": []
+  },
+  {
+    "repo": "deepseek-ai/DeepSeek-Coder-V2-Instruct",
+    "sha": "2453c79a2a0947968a054947b53daa598cb3be52",
+    "license": "other",
+    "params": 235741434880,
+    "arch": "deepseek_v2",
+    "files": []
+  },
+  {
+    "repo": "deepseek-ai/DeepSeek-V3.2",
+    "sha": "a7e62ac04ecb2c0a54d736dc46601c5606cf10a6",
+    "license": "mit",
+    "params": 685355329792,
+    "arch": "deepseek_v32",
+    "files": []
+  },
+  {
+    "repo": "google/gemma-3-27b-it",
+    "sha": "005ad3404e59d6023443cb575daa05336842228a",
+    "license": "gemma",
+    "params": 27432406640,
+    "arch": "gemma3",
+    "files": []
+  },
+  {
+    "repo": "zai-org/GLM-4.5-Air",
+    "sha": "a24ceef6ce4f3536971efe9b778bdaa1bab18daa",
+    "license": "mit",
+    "params": 110468824832,
+    "arch": "glm4_moe",
+    "files": []
+  },
+  {
+    "repo": "moonshotai/Kimi-K2-Instruct",
+    "sha": "fd1984e2b7a3350dbf7305fe73a4ede25c14de50",
+    "license": "other",
+    "params": 1026408235864,
+    "arch": "kimi_k2",
+    "files": []
+  },
+  {
+    "repo": "MiniMaxAI/MiniMax-M2",
+    "sha": "2a6104622dd83ee7e424e7d218736021a56745bd",
+    "license": "other",
+    "params": 228689764864,
+    "arch": "minimax_m2",
+    "files": []
+  },
+  {
+    "repo": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
+    "sha": "bf77c3174f68ad409e1c2aa60daeb46e32d1c606",
+    "license": "other",
+    "params": 31577937344,
+    "arch": "nemotron_h",
+    "files": []
+  },
+  {
+    "repo": "microsoft/bitnet-b1.58-2B-4T",
+    "sha": "04c3b9ad9361b824064a1f25ea60a8be9599b127",
+    "license": "mit",
+    "params": 849786880,
+    "arch": "bitnet",
+    "files": []
+  }
+]

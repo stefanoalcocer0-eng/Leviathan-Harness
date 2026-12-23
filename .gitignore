@@ -1,0 +1,16 @@
+state/
+.venv/
+__pycache__/
+*.gguf*
+.env
+.env.*
+*.part
+*.log
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.zip
+*.pem
+*.key
+evals/bugs-*.json

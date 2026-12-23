@@ -1,0 +1,68 @@
+{
+  "qwen4": {
+    "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "license": "apache-2.0",
+    "base_repo": "Qwen/Qwen4-35B-A3B",
+    "license_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/blob/3260a77d6f04ad2a5b227b1915b6a1d148140fad/LICENSE",
+    "redistributable": true,
+    "text": "licenses/QWEN-2026-LICENSE.txt",
+    "text_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+    "attribution": "Qwen4-35B-A3B, Copyright 2026 Alibaba Cloud. Quantized to GGUF by Unsloth.",
+    "reviewed": "2026-12-22"
+  },
+  "scout": {
+    "repo": "unsloth/Qwen3.5-0.8B-GGUF",
+    "revision": "6ab461498e2023f6e3c1baea90a8f0fe38ab64d0",
+    "license": "apache-2.0",
+    "base_repo": "Qwen/Qwen3.5-0.8B",
+    "license_url": "https://huggingface.co/Qwen/Qwen3.5-0.8B/blob/2fc06364715b967f1860aea9cf38778875588b17/LICENSE",
+    "redistributable": true,
+    "text": "licenses/QWEN-2026-LICENSE.txt",
+    "text_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+    "attribution": "Qwen3.5-0.8B, Copyright 2026 Alibaba Cloud. Quantized to GGUF by Unsloth.",
+    "reviewed": "2026-12-22"
+  },
+  "review": {
+    "repo": "HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF",
+    "revision": "2d4a76a30b4af41ecd395c35725ac11688d4cfe4",
+    "license": "apache-2.0",
+    "base_repo": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "redistributable": true,
+    "text": "APACHE-2.0.txt",
+    "text_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "attribution": "SmolLM2-1.7B-Instruct by HuggingFaceTB. Converted and quantized to GGUF by HuggingFaceTB.",
+    "reviewed": "2026-12-22"
+  },
+  "coder": {
+    "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF",
+    "revision": "f86cb2c1fa58255f8052cc32aeede1b7482d4361",
+    "license": "apache-2.0",
+    "base_repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "license_url": "https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF/blob/f86cb2c1fa58255f8052cc32aeede1b7482d4361/LICENSE",
+    "redistributable": true,
+    "text": "QWEN-CODER-LICENSE.txt",
+    "text_sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+    "attribution": "Qwen2.5-Coder-1.5B-Instruct, Copyright 2024 Alibaba Cloud. Quantized to GGUF by Qwen.",
+    "reviewed": "2026-12-22"
+  },
+  "deepseek": {
+    "repo": "unsloth/DeepSeek-R1-0528-GGUF",
+    "revision": "72f5d5bd7f0821bc0be039b094cc1501bdbf232a",
+    "license": "mit",
+    "base_repo": "deepseek-ai/DeepSeek-R1-0528",
+    "license_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528/blob/4236a6af538feda4548eca9ab308586007567f52/LICENSE",
+    "redistributable": true,
+    "text": "licenses/DEEPSEEK-LICENSE.txt",
+    "text_sha256": "f2c6c602815669d292889e5be8c802f2ed950653b77999b1584e8e6aed25d040",
+    "attribution": "DeepSeek-R1-0528, Copyright (c) 2023 DeepSeek. Quantized to GGUF by Unsloth.",
+    "reviewed": "2026-12-22"
+  },
+  "cudart": {
+    "redistributable": null,
+    "license": "NVIDIA CUDA Toolkit EULA",
+    "license_url": "https://docs.nvidia.com/cuda/archive/12.8.1/eula/index.html",
+    "note": "Never bundled. The installer fetches it from the pinned upstream release."
+  }
+}

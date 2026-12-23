@@ -1,0 +1,172 @@
+{
+  "qwen35-2b-q4_k_m": {
+    "repo": "unsloth/Qwen3.5-2B-GGUF",
+    "sha": "f6d5376be1edb4d416d56da11e5397a961aca8ae",
+    "license": "apache-2.0",
+    "params": 2,
+    "kv_kib_per_token": 12,
+    "trial": false,
+    "files": [
+      {
+        "rfilename": "Qwen3.5-2B-Q4_K_M.gguf",
+        "size": 1280835840,
+        "lfs": {
+          "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223"
+        }
+      }
+    ]
+  },
+  "qwen35-4b-iq3_xxs": {
+    "repo": "unsloth/Qwen3.5-4B-GGUF",
+    "sha": "e87f176479d0855a907a41277aca2f8ee7a09523",
+    "license": "apache-2.0",
+    "params": 4,
+    "kv_kib_per_token": 32,
+    "trial": false,
+    "files": [
+      {
+        "rfilename": "Qwen3.5-4B-UD-IQ3_XXS.gguf",
+        "size": 1949047968,
+        "lfs": {
+          "sha256": "00aab66a2359a9afc52f0ab757e61f9be1656e6fcaba8468bd95579a8b2cbc40"
+        }
+      }
+    ]
+  },
+  "qwen35-4b-q4_k_m": {
+    "repo": "unsloth/Qwen3.5-4B-GGUF",
+    "sha": "e87f176479d0855a907a41277aca2f8ee7a09523",
+    "license": "apache-2.0",
+    "params": 4,
+    "kv_kib_per_token": 32,
+    "trial": false,
+    "files": [
+      {
+        "rfilename": "Qwen3.5-4B-Q4_K_M.gguf",
+        "size": 2740937888,
+        "lfs": {
+          "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"
+        }
+      }
+    ]
+  },
+  "tern2-q2_0": {
+    "repo": "prism-ml/Ternary-Bonsai-2-2B-gguf",
+    "sha": "a6032a5089ac27e96be3a80c7b42d1ad0bd89887",
+    "license": "apache-2.0",
+    "params": 2,
+    "kv_kib_per_token": 12,
+    "trial": true,
+    "files": [
+      {
+        "rfilename": "Ternary-Bonsai-2-2B-Q2_0.gguf",
+        "size": 546689504,
+        "lfs": {
+          "sha256": "c2893fa6f951daee8b7263d5f49b455e57989ef56417a22125b03566dc560650"
+        }
+      }
+    ]
+  },
+  "tern4-q2_0": {
+    "repo": "prism-ml/Ternary-Bonsai-2-4B-gguf",
+    "sha": "50ebba61be85e5be07e8083db468ace0fc1bac43",
+    "license": "apache-2.0",
+    "params": 4,
+    "kv_kib_per_token": 32,
+    "trial": true,
+    "files": [
+      {
+        "rfilename": "Ternary-Bonsai-2-4B-Q2_0.gguf",
+        "size": 1212103520,
+        "lfs": {
+          "sha256": "64a5183b44921bdb5ac4a6f5f92007821d6ebe5c66997d3c147fd214ab9433d4"
+        }
+      }
+    ]
+  },
+  "tern9-q2_0": {
+    "repo": "prism-ml/Ternary-Bonsai-2-9B-gguf",
+    "sha": "82265ccc78ddaac4700286a35e9badcc32376dd9",
+    "license": "apache-2.0",
+    "params": 9,
+    "kv_kib_per_token": 32,
+    "trial": true,
+    "files": [
+      {
+        "rfilename": "Ternary-Bonsai-2-9B-Q2_0.gguf",
+        "size": 2556640128,
+        "lfs": {
+          "sha256": "1f884aa56aacd2bbbb2e4b7abaead2b1102b74a9c75a23fc33dab916813a384d"
+        }
+      }
+    ]
+  },
+  "tern27-q2_0": {
+    "repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+    "sha": "28a7093cc25bc151cc2b284c5570f12ce343fdcf",
+    "license": "apache-2.0",
+    "params": 27,
+    "kv_kib_per_token": 64,
+    "trial": true,
+    "files": [
+      {
+        "rfilename": "Ternary-Bonsai-2.5-27B-Q2_0.gguf",
+        "size": 7673194848,
+        "lfs": {
+          "sha256": "84496171ca79d4d33fb45612a2afd8303ec494baf916281023b7dc9cb3b3b9fa"
+        }
+      }
+    ]
+  },
+  "r1mini-q4_k_m": {
+    "repo": "unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF",
+    "sha": "3cb4d15544a2a5e07439592b9a0965b6445fbd34",
+    "license": "apache-2.0",
+    "params": 1.5,
+    "kv_kib_per_token": 28,
+    "trial": true,
+    "files": [
+      {
+        "rfilename": "DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf",
+        "size": 1117321312,
+        "lfs": {
+          "sha256": "f3bdf9cf31dee4b57ae4e455a1cb0d01b5c2c1b50d72d3112141c195506c2840"
+        }
+      }
+    ]
+  },
+  "r1small-iq1_m": {
+    "repo": "unsloth/DeepSeek-R1-0528-Qwen3-8B-GGUF",
+    "sha": "eb48357c179d34dbf515983f798dfb8752a0f261",
+    "license": "mit",
+    "params": 8.2,
+    "kv_kib_per_token": 144,
+    "trial": true,
+    "files": [
+      {
+        "rfilename": "DeepSeek-R1-0528-Qwen3-8B-UD-IQ1_M.gguf",
+        "size": 2390985216,
+        "lfs": {
+          "sha256": "fea814e8b92f8218440552a29ee46d3658104f04637b230f921dc0beaaf3fb7f"
+        }
+      }
+    ]
+  },
+  "r1small-q4_k_m": {
+    "repo": "unsloth/DeepSeek-R1-0528-Qwen3-8B-GGUF",
+    "sha": "eb48357c179d34dbf515983f798dfb8752a0f261",
+    "license": "mit",
+    "params": 8.2,
+    "kv_kib_per_token": 144,
+    "trial": true,
+    "files": [
+      {
+        "rfilename": "DeepSeek-R1-0528-Qwen3-8B-Q4_K_M.gguf",
+        "size": 5027785216,
+        "lfs": {
+          "sha256": "a86349a4180c4e6bb43f874c29c404fa2be3f90b15509bd6d86f697dba724ec1"
+        }
+      }
+    ]
+  }
+}

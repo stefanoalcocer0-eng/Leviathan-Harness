@@ -1,0 +1,84 @@
+{
+  "qwen4": {
+    "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "sha": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "license": "apache-2.0",
+    "files": [
+      {
+        "rfilename": "UD-IQ2_M/Qwen4-35B-A3B-UD-IQ2_M-00001-of-00002.gguf",
+        "blobId": "797de7e87430ee7d489079f6abf1fe5cbebdf78d",
+        "size": 15092736096,
+        "lfs": {
+          "sha256": "8d1e8959bfc6d8311ddb67caf71b3334fccff0d74550abccf89b92babd1327cd",
+          "size": 15092736096,
+          "pointerSize": 136
+        }
+      },
+      {
+        "rfilename": "UD-IQ2_M/Qwen4-35B-A3B-UD-IQ2_M-00002-of-00002.gguf",
+        "blobId": "d07a191ed24f98cdb0e28a92d46696ef5ffbcfa3",
+        "size": 11520258240,
+        "lfs": {
+          "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+          "size": 11520258240,
+          "pointerSize": 136
+        }
+      }
+    ],
+    "params": 35
+  },
+  "scout": {
+    "repo": "unsloth/Qwen3.5-0.8B-GGUF",
+    "sha": "6ab461498e2023f6e3c1baea90a8f0fe38ab64d0",
+    "license": "apache-2.0",
+    "files": [
+      {
+        "rfilename": "Qwen3.5-0.8B-Q4_K_M.gguf",
+        "blobId": "e18ef50218fda5a4e098093a4a4cedba10329693",
+        "size": 532517120,
+        "lfs": {
+          "sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517",
+          "size": 532517120,
+          "pointerSize": 134
+        }
+      }
+    ],
+    "params": 0.8
+  },
+  "review": {
+    "repo": "HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF",
+    "sha": "2d4a76a30b4af41ecd395c35725ac11688d4cfe4",
+    "license": "apache-2.0",
+    "files": [
+      {
+        "rfilename": "smollm2-1.7b-instruct-q4_k_m.gguf",
+        "blobId": "aabb5a0820f6d3591cf42ba1732c43de785c9f82",
+        "size": 1055609536,
+        "lfs": {
+          "sha256": "decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33",
+          "size": 1055609536,
+          "pointerSize": 135
+        }
+      }
+    ],
+    "params": 1.7
+  },
+  "coder": {
+    "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF",
+    "sha": "f86cb2c1fa58255f8052cc32aeede1b7482d4361",
+    "license": "apache-2.0",
+    "files": [
+      {
+        "rfilename": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+        "blobId": "fd69246985bc9ee8451624c55d3118e9f5251a1c",
+        "size": 1117320768,
+        "lfs": {
+          "sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+          "size": 1117320768,
+          "pointerSize": 135
+        }
+      }
+    ],
+    "params": 1.5
+  }
+}

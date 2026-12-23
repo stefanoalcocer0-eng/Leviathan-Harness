@@ -1,0 +1,97 @@
+{
+  "cudart-llama-b13359-bin-ubuntu-cuda-12.8-x64.tar.gz": [
+    "https://github.com/ggml-org/llama.cpp/releases/download/b13359/cudart-llama-b13359-bin-ubuntu-cuda-12.8-x64.tar.gz",
+    594379713,
+    "sha256:67759ab2f18b4be3d03c78c0054957fa7deedfe460d5e28f340279fefd4921ae"
+  ],
+  "cudart-llama-b13359-bin-ubuntu-cuda-13.5-x64.tar.gz": [
+    "https://github.com/ggml-org/llama.cpp/releases/download/b13359/cudart-llama-b13359-bin-ubuntu-cuda-13.5-x64.tar.gz",
+    444080186,
+    "sha256:1cca17fbba008d308b8f645d09231790f099373ca09e1bf7cd79e5e9a828c818"
+  ],
+  "cudart-llama-bin-win-cuda-12.4-x64.zip": [
+    "https://github.com/ggml-org/llama.cpp/releases/download/b13359/cudart-llama-bin-win-cuda-12.4-x64.zip",
+    391443627,
+    "sha256:8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6"
+  ],
+  "cudart-llama-bin-win-cuda-13.5-x64.zip": [
+    "https://github.com/ggml-org/llama.cpp/releases/download/b13359/cudart-llama-bin-win-cuda-13.5-x64.zip",
+    426314199,
+    "sha256:c2bf4cc202bfbaaa7a0b75f5082457c3811326947bb216059b72839d844e9cba"
+  ],
+  "llama-b13359-bin-ubuntu-cuda-12.8-x64.tar.gz": [
+    "https://github.com/ggml-org/llama.cpp/releases/download/b13359/llama-b13359-bin-ubuntu-cuda-12.8-x64.tar.gz",
+    241850762,
+    "sha256:33543033a65797fec1b9887a00a4563b708f6963d5872032598590e572887b38"
+  ],
+  "llama-b13359-bin-ubuntu-cuda-13.5-x64.tar.gz": [
+    "https://github.com/ggml-org/llama.cpp/releases/download/b13359/llama-b13359-bin-ubuntu-cuda-13.5-x64.tar.gz",
+    226801387,
+    "sha256:918cd23ac07823b06f95d036fba2647cc493911c4157c867d0960ed4c10a0d19"
+  ],
+  "llama-b13359-bin-ubuntu-openvino-2026.5.1-x64.tar.gz": [
+    "https://github.com/ggml-org/llama.cpp/releases/download/b13359/llama-b13359-bin-ubuntu-openvino-2026.5.1-x64.tar.gz",
+    126019360,
+    "sha256:ac05ad0760f342e54591b1a12fa99170ad9722876fc6c3f83a662fd5ea36b50a"
+  ],
+  "llama-b13359-bin-ubuntu-rocm-10.0-x64.tar.gz": [
+    "https://github.com/ggml-org/llama.cpp/releases/download/b13359/llama-b13359-bin-ubuntu-rocm-10.0-x64.tar.gz",
+    446366777,
+    "sha256:20473d581b9e8b6c3c2393efd4db00103b58ef565db42ced068b84e0b2344b3c"
+  ],
+  "llama-b13359-bin-ubuntu-sycl-fp16-x64.tar.gz": [
+    "https://github.com/ggml-org/llama.cpp/releases/download/b13359/llama-b13359-bin-ubuntu-sycl-fp16-x64.tar.gz",
+    75369344,
+    "sha256:e34f8a34c7feda6d1ce41a710e7f22f4014dcd2de2a93ec2dd55f528e91fdaaf"
+  ],
+  "llama-b13359-bin-ubuntu-sycl-fp32-x64.tar.gz": [
+    "https://github.com/ggml-org/llama.cpp/releases/download/b13359/llama-b13359-bin-ubuntu-sycl-fp32-x64.tar.gz",
+    75278969,
+    "sha256:b8da8fc4fae459a1aa7a429607826c8c349a8ca359667aa9a60b686a422a52cd"
+  ],
+  "llama-b13359-bin-ubuntu-vulkan-x64.tar.gz": [
+    "https://github.com/ggml-org/llama.cpp/releases/download/b13359/llama-b13359-bin-ubuntu-vulkan-x64.tar.gz",
+    28904343,
+    "sha256:e355693a546e971b21e0ce540891ec4c0c201174eefb41f4db60a22ad0a4cd86"
+  ],
+  "llama-b13359-bin-ubuntu-x64.tar.gz": [
+    "https://github.com/ggml-org/llama.cpp/releases/download/b13359/llama-b13359-bin-ubuntu-x64.tar.gz",
+    24399152,
+    "sha256:666953ec7e573d94cd435ae5d4208457106a935ffde57322bda18bfe4a3626f7"
+  ],
+  "llama-b13359-bin-win-cpu-x64.zip": [
+    "https://github.com/ggml-org/llama.cpp/releases/download/b13359/llama-b13359-bin-win-cpu-x64.zip",
+    27350337,
+    "sha256:608b8f8b9afdbe5dac21c9cee4364a651b1b351297ba60ee6317286cb61e0bd4"
+  ],
+  "llama-b13359-bin-win-cuda-12.4-x64.zip": [
+    "https://github.com/ggml-org/llama.cpp/releases/download/b13359/llama-b13359-bin-win-cuda-12.4-x64.zip",
+    388091914,
+    "sha256:214d15faa56b1b832da75727af1f3ff1708cd0f6a213b22b1c89b14b1b4c0066"
+  ],
+  "llama-b13359-bin-win-cuda-13.5-x64.zip": [
+    "https://github.com/ggml-org/llama.cpp/releases/download/b13359/llama-b13359-bin-win-cuda-13.5-x64.zip",
+    228931312,
+    "sha256:99cab01a4898e8127b62c724912a36cdb7d3de48dea63c03602df5ad72226feb"
+  ],
+  "llama-b13359-bin-win-openvino-2026.5.1-x64.zip": [
+    "https://github.com/ggml-org/llama.cpp/releases/download/b13359/llama-b13359-bin-win-openvino-2026.5.1-x64.zip",
+    110269768,
+    "sha256:b8e5fa4a7613d61b65da506515867078b9766dde322b27488af5d325f4a96b91"
+  ],
+  "llama-b13359-bin-win-rocm-10.0-x64.zip": [
+    "https://github.com/ggml-org/llama.cpp/releases/download/b13359/llama-b13359-bin-win-rocm-10.0-x64.zip",
+    444381012,
+    "sha256:c916eefc589df4ba1011d69a059cfd8aa563dc408d2805cf50e517c055005af7"
+  ],
+  "llama-b13359-bin-win-sycl-x64.zip": [
+    "https://github.com/ggml-org/llama.cpp/releases/download/b13359/llama-b13359-bin-win-sycl-x64.zip",
+    178574075,
+    "sha256:3ef085fb4d589892cea6119794dba30450c054459c3547d113578aeefd8dc3f7"
+  ],
+  "llama-b13359-bin-win-vulkan-x64.zip": [
+    "https://github.com/ggml-org/llama.cpp/releases/download/b13359/llama-b13359-bin-win-vulkan-x64.zip",
+    30597165,
+    "sha256:33cd76897b54efa60d096b1112171e68b319ade1714670dbe8b3640f83cd377b"
+  ]
+}

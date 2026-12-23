@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leviathan · Local engineering</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101215;color:#e7ebee;font:14px system-ui;--line:#2b3036;--cool:#a0acb7;--mint:#85ebc2}header,footer,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{padding:14px 22px;border-bottom:1px solid var(--line)}strong{font-size:19px;letter-spacing:-.6px}small,label,.muted{color:var(--cool)}header i{color:var(--mint);font-style:normal;font-size:24px}main{display:grid;grid-template-columns:238px minmax(300px,1fr) minmax(310px,34%);height:calc(100dvh - 71px)}aside,section,article{padding:18px;overflow:auto}aside,article{background:#15181d}section{display:flex;flex-direction:column;min-height:0}h3{font-size:11px;color:var(--cool);text-transform:uppercase;letter-spacing:1.5px;margin:22px 0 10px}button,input,select,textarea{background:#20242a;color:inherit;font:inherit;border:1px solid #343b42;padding:9px;border-radius:7px;max-width:100%}button,select{cursor:pointer}button:hover{border-color:var(--mint)}button.primary{background:var(--mint);color:#101615;font-weight:650}button.danger{color:#ffada3}textarea,pre,code,#meter{font:13px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}textarea{resize:vertical;width:100%;background:#101216}pre{padding:12px;background:#0c0f12;border-radius:8px;max-height:44vh;overflow:auto}aside select,aside input{width:100%;margin-bottom:7px}#chat{flex:1;overflow:auto;line-height:1.65;padding:0 10px 10px}#chat>div{white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:16px}#chat b,em{color:var(--mint);font-style:normal}#files{overflow:auto;max-height:35vh}#files button{border:none;background:none;text-align:left;display:block;font:12px monospace;overflow-wrap:anywhere}#files button:hover{color:var(--mint)}#editor{height:32vh}#meter{font-size:12px}progress{width:100%;accent-color:var(--mint)}footer{margin-top:8px}#status{margin-left:auto;color:var(--mint)}#goal{min-height:96px}#error{color:#ffada3}summary{cursor:pointer;padding:12px 0}.push{margin-left:auto}#question .row{margin-top:9px}#question input{flex:1}#tests:not(:empty){margin:12px 0;font-size:13px}#tests label{display:flex;gap:8px;align-items:flex-start;margin:7px 0;font-family:monospace;overflow-wrap:anywhere}#tests input{width:auto;margin:2px 0 0;flex:none}@media(max-width:950px){main{display:block;height:auto}section{height:78vh}aside{max-height:42vh}}
+</style>
+<header><i>◈</i><strong>Leviathan</strong><small>LOCAL WORKSPACE</small><span id="status">Idle</span><button id="interrupt">Cancel reply</button><button id="stop" class="danger">Stop & unload</button></header>
+<main><aside><h3>Engine</h3><select id="model" aria-label="Model"></select><select id="mode" aria-label="Mode"></select><button id="load">Load model</button>
+<h3>Memory</h3><div id="meter"></div><progress id="ram"></progress><progress id="gpu"></progress>
+<div id="placement" class="muted" style="white-space:pre-line"></div><h3>Project copy</h3><select id="project" aria-label="Project"></select><button id="add">New project</button><div id="files"></div>
+<details><summary>Benchmark results</summary><button id="tune">Tune smaller models</button><pre id="results"></pre></details></aside>
+<section><div id="chat"></div><div id="error"></div><div id="metrics" class="muted"></div>
+<textarea id="goal" placeholder="Describe a change or ask about this project…"></textarea>
+<footer><button id="search">Find context</button><small>Ctrl + Enter</small><button class="primary push" id="send">Send ↗</button></footer></section>
+<article><div class="row"><input id="filename" placeholder="solution.py"><button id="save">Save copy</button></div>
+<textarea id="editor" spellcheck="false" aria-label="Project editor"></textarea>
+<h3>Review changes</h3><pre id="diff">No staged changes</pre><div id="tests"></div><button id="apply" disabled>Apply to project copy</button>
+<h3>Sandbox</h3><button id="run">Run checks</button><pre id="log">Docker required for execution</pre></article></main>
+<script>
+const $=id=>document.getElementById(id), put=(id,v)=>$(id).textContent=v
+let staged=null, initialized=false, answer, activeProject, ctx=0
+function fill(id,values,value){$(id).replaceChildren(...values.map(v=>new Option(v,v)));$(id).value=values.includes(value)?value:values[0]}
+function bubble(role,text){const box=document.createElement('div'),title=document.createElement('b'),body=document.createElement('div')
+title.textContent=role;body.textContent=text;box.append(title,body);$('chat').append(box);answer=body}
+function render(el){
+ if(!el)return
+ const parts=el.textContent.split('```');el.replaceChildren()
+ parts.forEach((part,i)=>{if(i%2===0)return el.append(document.createTextNode(part))
+ const pre=document.createElement('pre'),copy=document.createElement('button'),src=part.replace(/^[\w+#.-]*\n/,'')
+ copy.textContent='Copy code';copy.onclick=()=>navigator.clipboard.writeText(src)
+ src.split(/\b(def|class|return|function|for|if|while|import|const|let|async|await|public|static|void|int|fn|use|SELECT|FROM)\b/g).forEach((s,i)=>{let n=document.createElement(i%2?'em':'span');n.textContent=s;pre.append(n)})
+ el.append(copy,pre)})}
+function eventData(t,v){
+ if(t==='status'){
+ let h=v.hardware;put('status',v.state);ctx=v.model.ctx||0
+ put('meter',h.gpu+'\nRAM '+(h.ram-h.free).toFixed(1)+' / '+h.ram+' GiB\nVRAM '+(h.vram-h.available)+' / '+h.vram+' MiB\nDisk free '+h.disk+' GiB')
+ put('placement',v.model.name==='deepseek'?['671B · '+v.model.profile+(v.fast_session?' · Fast':'')+(v.team?' · Team':''),'Microbatch '+v.model.micro+' · draft '+v.model.draft_tokens,'GPU cache target '+(v.model.peer_total_cache_mib||v.model.cache)+' MiB','Shared host estimate '+v.model.host_shared_gib+' GiB','Extra RAM cache cap '+v.model.ram_cache+' MiB',...v.model.warnings].join('\n'):'')
+ $('ram').value=1-h.free/h.ram;$('gpu').value=h.vram?1-h.available/h.vram:0
+ put('results',v.trials.map(x=>x.config.name+' · '+(x.error||Math.round(x.score*100)+'% · '+Number(x.speed).toFixed(2)+' t/s')).join('\n')||'No runs yet')
+ if(!initialized){initialized=true;fill('model',['auto',...Object.keys(v.models)],v.selected);fill('mode',v.modes,v.team?'Autonomous':'Balanced');fill('project',v.projects,'scratch');refresh()}
+ }else if(t==='files'){$('files').replaceChildren(...v.map(f=>{let b=document.createElement('button');b.textContent=f;b.onclick=()=>{$('filename').value=f;call('read',{file:f})};return b}))}
+ else if(t==='file')$('editor').value=v
+ else if(t==='history'){$('chat').replaceChildren();if(!v.length)bubble('Workspace','Open a project copy or start a conversation. Autonomous mode stages edits and runs checks in Docker.');v.forEach(m=>{bubble(m.role,m.content);render(answer)})}
+ else if(t==='ask'){const box=document.createElement('div'),q=document.createElement('b'),own=document.createElement('input');box.id='question';q.textContent='Which result is right?'
+ const code=document.createElement('pre');code.textContent=v.call+(v.before?'\nBefore this change it '+v.before:'')
+ const reply=(kind,value)=>call('answer',{id:v.id,kind,value})
+ const button=(text,fn)=>{const b=document.createElement('button');b.textContent=text;b.onclick=fn;return b}
+ const row=document.createElement('div');row.className='row';v.options.forEach((o,i)=>row.append(button('It '+o,()=>reply('pick',i))));row.append(button('None of these',()=>reply('none')),button('Not sure',()=>reply('skip')))
+ own.placeholder='Or type the right result, such as 3 or "text"';own.setAttribute('aria-label','Right result');own.onkeydown=ev=>{if(ev.key==='Enter')reply('typed',own.value)}
+ const last=document.createElement('div');last.className='row';last.append(own,button('Use this',()=>reply('typed',own.value)));box.append(q,code,row,last);$('chat').append(box);box.scrollIntoView()}
+ else if(t==='asked')$('question')?.remove()
+ else if(t==='phase'){render(answer);bubble(v,'')}
+ else if(t==='text'){answer.append(document.createTextNode(v));$('chat').scrollTop=$('chat').scrollHeight}
+ else if(t==='stage'){staged=v;suggestions(v.tests||[]);activeProject=$('project').value;$('apply').disabled=$('send').disabled}
+ else if(t==='metrics')put('metrics',Number(v.predicted_per_second||v.completion_tokens/v.elapsed||0).toFixed(2)+' tok/s · '+(v.total_tokens||'—')+' / '+ctx+' tokens · '+v.elapsed.toFixed(1)+' s'+(typeof v.cache_n==='number'?' · '+v.cache_n+' prompt tokens reused':'')+(v.gpu_util_mean_pct!=null?' · GPU '+v.gpu_util_mean_pct+'%':'')+(v.host_read_mb_s!=null?' · host reads '+v.host_read_mb_s+' MB/s':''))
+ else if(['diff','log','error'].includes(t))put(t,v)
+}
+async function call(op,extra={}){
+ try{
+ if(op!=='status')put('error','')
+ const r=await fetch('/action',{method:'POST',headers:{'X-Forge':'TOKEN_HERE','Content-Type':'application/json'},body:JSON.stringify({op,project:$('project').value||'scratch',model:$('model').value,mode:$('mode').value,...extra})})
+ if(!r.ok)throw Error('Request failed '+r.status)
+ let buffer='',reader=r.body.pipeThrough(new TextDecoderStream()).getReader()
+ while(true){let {done,value}=await reader.read();if(done)break;buffer+=value;let lines=buffer.split('\n');buffer=lines.pop();for(let line of lines){let [t,v]=JSON.parse(line);eventData(t,v);if(t==='error')return false}}
+ return true
+ }catch(err){put('error',String(err));return false}}
+function suggestions(rows){const box=$('tests');box.replaceChildren();if(!rows.length)return
+ const head=document.createElement('b'),note=document.createElement('p');head.textContent='Suggested tests';note.textContent='Your tests miss some small bugs here. Tick only results you know are right. If one is wrong, leave it unticked and say so in your next request.'
+ box.append(head,note);rows.forEach((text,i)=>{const line=document.createElement('label'),tick=document.createElement('input');tick.type='checkbox';tick.value=i;line.append(tick,' '+text);box.append(line)})}
+function refresh(){staged=null;suggestions([]);$('apply').disabled=true;$('filename').value='';$('editor').value='';put('diff','No staged changes');call('files')}
+$('project').onchange=refresh
+$('add').onclick=()=>{let n=prompt('Project name');if(n){$('project').add(new Option(n,n));$('project').value=n;refresh()}}
+for(let op of ['run','load','interrupt','stop','tune'])$(op).onclick=()=>call(op)
+$('search').onclick=()=>call('search',{goal:$('goal').value})
+$('save').onclick=async()=>{if(await call('save',{changes:{[$('filename').value]:$('editor').value}}))call('files')}
+$('apply').onclick=async()=>{if(!$('send').disabled&&staged&&activeProject===$('project').value&&confirm('Overwrite the listed files in the project copy?')&&await call('save',{...staged,tests:undefined,picked:[...$('tests').querySelectorAll('input:checked')].map(x=>+x.value)}))refresh()}
+$('send').onclick=async()=>{let goal=$('goal').value.trim();if(!goal)return
+ $('send').disabled=true;$('project').disabled=true;$('add').disabled=true;$('goal').value='';staged=null;suggestions([]);$('apply').disabled=true
+ bubble('You',goal);bubble('Leviathan','');await call('chat',{goal});render(answer);$('send').disabled=false;$('apply').disabled=!staged;$('project').disabled=false;$('add').disabled=false}
+$('goal').onkeydown=ev=>{if(ev.ctrlKey&&ev.key==='Enter')$('send').click()}
+async function poll(){await call('status');setTimeout(poll,3500)}poll()
+</script></html>
