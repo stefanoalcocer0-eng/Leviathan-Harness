@@ -6,7 +6,7 @@ takes far fewer slow tokens than a new answer. A full 671B edit is opt-in. The r
 """
 import copy,difflib
 import json,re,secrets,time
-import engine as e, studio as st, edits as patches, witness, combine, learn
+import engine as e, studio as st, edits as patches, witness, combine, learn, providers
 
 # Different training origins make different mistakes more often than two sizes of one family.
 FAMILIES=[('coder',('coder','helper-coder','moe30','next80')),('distilled',('r1mini','r1small')),
@@ -65,6 +65,7 @@ def note(**row):
     except OSError:pass
 
 def start(name):
+    if name.startswith(providers.PREFIX):return providers.use(name,'Council')
     s=e.settings(name,'Balanced')
     # Replies are capped at half the window, so thinking may use a quarter of that.
     s['extra']=[*s.get('extra',[]),*(['--reasoning-budget',s['ctx']//8] if family(name)=='distilled' else ['--reasoning','off'])]
@@ -350,12 +351,14 @@ def solve(root,files,goal,emit,load_large=None,ask=None):
     a.goal=goal
     a.example,counted=learn.example(goal)
     if a.example:emit('log','Showing one similar task you solved earlier.')
-    names=roster(e.hardware())
+    # Accounts come after local models: they cost usage and send project text out.
+    names=roster(e.hardware())+[providers.PREFIX+n+':' for n in providers.council()]
+    title=lambda n:providers.label(n) if n.startswith(providers.PREFIX) else n
     # More tries mostly add wrong edits that slip past the tests, unless one model works alone against real tests.
     tries=4 if len(names)==1 and tested(files) else TRIES
     large=load_large if load_large and e.ready('deepseek') else None
-    if not names and not large:raise RuntimeError('Install a small model first, for example: start install qwen35-2b-q4_k_m')
-    emit('log','Council · '+(', then '.join(names) or 'no small model fits')+(', then 671B' if large else ''))
+    if not names and not large:raise RuntimeError('Council has no members yet. Install a small model (start install qwen35-2b-q4_k_m) or let a connected account join.')
+    emit('log','Council · '+(', then '.join(map(title,names)) or 'no small model fits')+(', then 671B' if large else ''))
     feedback=''
     seed=42
     def member(name,count):
@@ -368,7 +371,7 @@ def solve(root,files,goal,emit,load_large=None,ask=None):
             start(name)
             for i in range(count):
                 if e.cancel.is_set():raise InterruptedError('Stopped')
-                emit('phase',f'{name} · try {i+1}')
+                emit('phase',f'{title(name)} · try {i+1}')
                 # Repeats at low temperature mostly repeat the same mistake.
                 e.active['temp']=.2 if not i else .7
                 seed+=1
@@ -383,7 +386,7 @@ def solve(root,files,goal,emit,load_large=None,ask=None):
                 own=re.sub(r'(?s)^.*?</think>','',raw) if not i and feedback not in failed else ''
                 failed.add(feedback)
         except (MemoryError,FileNotFoundError) as err:
-            emit('log',name+' skipped: '+str(err))
+            emit('log',title(name)+' skipped: '+str(err))
             return None
         note(time=time.time(),model=name,solved=done is not None,seconds=round(time.monotonic()-begin,2),tries=count)
         return done
@@ -424,7 +427,7 @@ def solve(root,files,goal,emit,load_large=None,ask=None):
         held=bool(a.locked)
         found=sweep(names)
         if found and held:a.note='It matches the example you gave, now saved as a test. Other behaviour is unchecked.'
-    if found:return found[0],{**found[1],**a.locked},a
+    if found:return title(found[0]),{**found[1],**a.locked},a
     if a.crash:
         a.note='Warning: '+a.crash[1]+'. Check that this is intended.'
         return 'the only edit that passed',{**a.crash[0],**a.locked},a

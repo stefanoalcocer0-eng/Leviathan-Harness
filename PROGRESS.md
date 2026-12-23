@@ -1,8 +1,8 @@
-# Current checkpoint: v9, iteration 9
+# Current checkpoint: v9, iteration 10
 
 Theoretical pass at the owner's request: no model, runtime or 671B execution. No speed or quality has been measured.
 
-Added since iteration 1, covered by `python -m unittest discover` (118 tests):
+Added since iteration 1, covered by `python -m unittest discover` (129 tests):
 - measure.py: paired accept/reject gate with held-out prompts for ordinary-model speed options.
 - RAM reserve scales below 12 GiB. Larger machines keep config.json's reserve. The 671B launch gate now passes on a 4 GB PC with about 1.4 GiB free or more. It has not been run there. Expect SSD paging and very slow output.
 - compact.json: pinned small models, including two official DeepSeek distilled models. `trial` entries are never auto-selected because they have not been loaded with b13359.
@@ -97,3 +97,9 @@ NVIDIA launcher with UUID selection, free-memory sampling, one CUDA memory retry
 
 ## v6
 Added a compact RAM cache to the custom source build, Fast-671B and a separate opt-in Compare-671B launcher. No tests, compilation or measurements performed in this pass. No hardware modifications. See SPEED.md.
+
+Iteration 10, console redesign and AI accounts:
+- console.html rebuilt: opening screen, conversation with steps, review panel, AI chooser. ui/ocean.js draws the leviathan with plain WebGL 2: 9,000 instanced fish on a hull with a hinged jaw. It stops drawing once a request is sent, so the graphics card is free for the model. It lowers detail when frames are slow and honours reduced motion. Nothing loads from the internet.
+- providers.py finds Claude Code, Codex, Ollama and LM Studio. Accounts need the owner's consent, run with tools off in an empty folder, and get the prompt through standard input. Requests that look like they hold a secret are not sent. Ollama cloud models are left out.
+- Checked: 129 tests with stand-in apps, and a full click-through in Chromium with scripted replies. One short real message to Claude Code confirmed its options and reply format. Not checked: Codex, Ollama and LM Studio for real, the sign-in window, Windows, frame rate on a real graphics card.
+- First start no longer downloads a model when a usable AI app is found.

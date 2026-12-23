@@ -2,13 +2,21 @@
 
 A local coding assistant that makes several small AI models work as a team, with an optional 671B model as a last helper. It is plain Python around [llama.cpp](https://github.com/ggml-org/llama.cpp) and is designed to start at 4 GB of RAM and use more when it is there.
 
-**Status: experimental.** The code and its checks are tested, but no AI model has been run with this version yet. Speed and success rates in the documents are estimates unless marked as measured.
+![The opening screen: a sea monster made of thousands of small fish](ui/console.jpg)
+
+**Status: experimental.** The code and its checks are tested, but none of the models Leviathan downloads has been run with this version yet. Speed and success rates in the documents are estimates unless marked as measured.
 
 **[Council mode](V9.md)** is the main feature:
 - Small models take turns, one loaded at a time. Your project's tests, run in a Docker sandbox, decide whether an edit passes.
 - When your tests look too weak to trust, a second model answers too, and Council asks you which result is right if they disagree.
 - It suggests tests for bugs yours would miss. You tick the ones to keep.
 - Edits are only staged. Nothing is saved until you apply it.
+
+**Use the AI you already have.** Open **Choose your AI** in the console. Leviathan looks for these on your computer, and needs no API key:
+- **Claude** through [Claude Code](https://code.claude.com/docs/en/setup), or **ChatGPT** through [Codex](https://developers.openai.com/codex/cli). You sign in inside their own app. Leviathan starts that unmodified app, sends your request and reads the reply. It never sees your password, key or token.
+- **Ollama** and **LM Studio** models that run on your computer.
+
+An account is used only after you press Allow. From then on, your requests and the project text they need go to that company and count toward your plan and its terms. A connected account can also join Council, after your local models. If you share or sell a product built on this, check each company's terms first: Anthropic does not let other products offer Claude sign-in themselves.
 
 See [progress and measurements](PROGRESS.md) and [how to repeat them](evals/README.md). No model weights are included.
 
@@ -31,10 +39,10 @@ For v7 see [the 5 tokens/s experiment](FIVE.md). Five-671B is an optional benchm
 1. Install **64-bit Python 3.12 or 3.13** with pip and venv, and update your NVIDIA driver. Windows 10/11 x64 or modern Ubuntu x64 with AVX2 is the intended host. On Ubuntu, install python3-venv if needed. Use a current driver supporting CUDA 12.4 on Windows or 12.8 on Linux. The standard installer fetches the CUDA runtime, so no compiler is needed.
 2. Extract the ZIP onto a **local NVMe SSD** with **at least 205 GB free**, preferably more. Keep the folder outside OneDrive, network shares and synced folders. The exact weights occupy 185,486,672,288 bytes (172.75 GiB). The downloader reserves another 12 GiB. FAT32 cannot hold these files. To put the weights elsewhere set FORGE_MODELS to an absolute directory before both download and launch.
 3. Double-click **Download-671B.cmd**. On Linux run **sh Download-671B.sh**. This makes a project venv, fetches four pinned shards one at a time, verifies SHA-256 and installs the selected llama.cpp runtime. Rerun after interruption. New downloads hash bytes as they arrive. Completed shards are read back on rerun. Partial files resume if HTTP Range is supported. A server that ignores Range leaves the partial file intact. At a sustained 100 Mbps, transfer alone takes about 4 hours 7 minutes. Review the MIT [model license](https://huggingface.co/deepseek-ai/DeepSeek-R1-0528/blob/main/LICENSE) and [quantization source](https://huggingface.co/unsloth/DeepSeek-R1-0528-GGUF/tree/72f5d5bd7f0821bc0be039b094cc1501bdbf232a/UD-IQ1_S).
-4. Close memory-intensive programs. Double-click **Launch-671B.cmd** or run **sh Launch-671B.sh**. Keep the terminal open. Visit [the local console](http://127.0.0.1:17841) if it does not open. Confirm **deepseek** is selected, click **Load model**, and wait for Ready. No inference starts during download. For a first request use a short question. Cancel reply closes the console stream while keeping the server loaded. Stop & unload terminates the model. Ctrl+C ends the console.
+4. Close memory-intensive programs. Double-click **Launch-671B.cmd** or run **sh Launch-671B.sh**. Keep the terminal open. Visit [the local console](http://127.0.0.1:17841) if it does not open. Open **Choose your AI**, confirm **DeepSeek 671B** is selected, click **Load now**, and wait for Ready. No inference starts during download. For a first request use a short question. In Ask mode the stop button ends the reply and keeps the model loaded. **Stop and free memory** unloads it. Ctrl+C ends the console.
 5. After a chat, open **Report-671B.cmd** or run **sh Report-671B.sh**. No prompt text is included in that report. Compare runs on the same tasks with the same context and power settings.
 
-The project runs without cloud inference. Keep the same runtime, model path, virtual environment and Docker image for offline use. Switching CPU/GPU or installing an additional model may need internet. Use only one instance at a time. The automatic standalone option and plain start scripts can choose and fetch a **smaller** model. Use the named 671B launchers for this project.
+The project works without cloud inference. Accounts are off until you connect one. Keep the same runtime, model path, virtual environment and Docker image for offline use. Switching CPU/GPU or installing an additional model may need internet. Use only one instance at a time. The automatic standalone option and plain start scripts can choose and fetch a **smaller** model. Use the named 671B launchers for this project.
 
 ## Controls
 

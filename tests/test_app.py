@@ -65,6 +65,10 @@ class Console(Case):
         status,_,body=self.call('POST','/action',{name:value},b'{"op":"status"}')
         self.assertEqual((status,json.loads(body.splitlines()[0])[0]),(200,'status'))
         self.assertEqual(self.call('POST','/action',{},b'{"op":"status"}')[0],403)
+        # The page carries its own scene and loads nothing from the internet.
+        self.assertNotIn('/*OCEAN*/',page)
+        self.assertNotRegex(page,r'(?:src|href)="https?:|@import|url\(["\']?https?:')
+        self.assertIn("default-src 'self'",self.call('GET','/',{'Cookie':cookie})[1]['Content-Security-Policy'])
 
 class Agent(Case):
     def test_pass_needs_real_tests(self):

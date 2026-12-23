@@ -13,7 +13,7 @@ with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED) as z:
                 or path.name.startswith('.env')):
             raise ValueError(name)
         data=path.read_bytes()
-        data.decode('utf8')
+        if path.suffix not in ('.woff2','.jpg'):data.decode('utf8')
         info=zipfile.ZipInfo('Leviathan/'+name)
         info.create_system=3
         info.external_attr=(0o100755 if name.endswith('.sh') else 0o100644)<<16

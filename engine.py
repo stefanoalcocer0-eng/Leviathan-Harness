@@ -411,6 +411,9 @@ def start(s):
         raise
 
 def generate(messages,emit,limit=None,seed=42,sections=None):
+    if active.get('provider'):
+        import providers
+        return providers.generate(messages,emit,limit,seed)
     begin=time.monotonic()
     answer=''
     metrics={}

@@ -4,7 +4,7 @@ from http.cookies import CookieError, SimpleCookie
 from urllib.parse import parse_qs, urlsplit
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-import engine as e, studio as st, bench, deep, edits
+import engine as e, studio as st, bench, deep, edits, providers
 
 token=secrets.token_urlsafe(32)
 launch=secrets.token_urlsafe(32) # Single use. Other local accounts can reach loopback too.
@@ -62,6 +62,7 @@ def answer_owner(d):
     asked['event'].set()
 
 def load(k,mode):
+    if k.startswith(providers.PREFIX):return providers.use(k,mode)
     if e.proc and e.proc.poll() is None:
         if k==e.active['name'] and (k=='deepseek' or mode==e.active.get('mode')):return
         if k=='auto' and e.active.get('auto') and mode==e.active.get('mode'):return
@@ -73,9 +74,16 @@ def load(k,mode):
     s.update(mode=mode,auto=k=='auto')
     e.start(s)
 
+def choice():
+    """The AI the console should have selected when it opens."""
+    last=providers.saved().get('last','')
+    try:usable=last.startswith(providers.PREFIX) and (providers.split(last)[0] in providers.SERVERS or providers.split(last)[0] in providers.saved().get('allowed',[]))
+    except ValueError:usable=False
+    return last if selected=='auto' and usable else selected
+
 def status():
-    running=e.proc and e.proc.poll() is None
-    return dict(hardware=e.hardware(),state=e.status,model=e.active if running else {},busy=e.lock.locked(),
+    running=e.active.get('provider') or e.proc and e.proc.poll() is None
+    return dict(choice=choice(),hardware=e.hardware(),state=e.status,model=e.active if running else {},busy=e.lock.locked(),
                 modes=modes,selected=selected,team=e.cfg.get('team',False),fast_session=e.cfg.get('speed_session',False),projects=sorted(p.name for p in st.projects.iterdir() if p.is_dir()),
                 models={k:round(v['size']/1e9,2) for k,v in e.catalog.items() if not k.startswith('helper-') and e.ready(k)},
                 trials=[{k:r.get(k) for k in ('config','first','score','speed','error','system_used_gib','vram_used_mib')} for r in bench.rows()[:25]])
@@ -88,13 +96,19 @@ class Console(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header('Content-Type',mime+'; charset=utf-8')
         self.send_header('Cache-Control','no-store')
-        self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'")
+        self.send_header('Content-Security-Policy',"default-src 'self'; img-src 'self' data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'")
         self.send_header('X-Content-Type-Options','nosniff')
         self.end_headers()
     def do_GET(self):
         global launch
         if not self.allowed():return self.send_error(404)
         url=urlsplit(self.path)
+        if url.path=='/type.woff2': # A public typeface, so it needs no session.
+            data=(e.ROOT/'ui/type.woff2').read_bytes()
+            self.send_response(200)
+            for k,v in (('Content-Type','font/woff2'),('Content-Length',str(len(data))),('Cache-Control','max-age=86400'),('X-Content-Type-Options','nosniff')):self.send_header(k,v)
+            self.end_headers()
+            return self.wfile.write(data)
         if url.path!='/':return self.send_error(404)
         offered=parse_qs(url.query).get('key',[''])[0]
         if launch and secrets.compare_digest(offered.encode(),launch.encode()):
@@ -111,7 +125,8 @@ class Console(BaseHTTPRequestHandler):
         if not secrets.compare_digest(held.encode(),cookie.encode()):
             return self.send_error(403,'Open the console link printed in the terminal')
         self.headers_out('text/html')
-        self.wfile.write((e.ROOT/'console.html').read_text(encoding='utf8').replace('TOKEN_HERE',token).encode())
+        page=(e.ROOT/'console.html').read_text(encoding='utf8').replace('/*OCEAN*/',(e.ROOT/'ui/ocean.js').read_text(encoding='utf8'))
+        self.wfile.write(page.replace('TOKEN_HERE',token).encode())
     def do_POST(self):
         if not self.allowed() or self.path!='/action' or self.headers.get('X-Forge')!=token:return self.send_error(403)
         size=int(self.headers.get('Content-Length','0'))
@@ -124,8 +139,16 @@ class Console(BaseHTTPRequestHandler):
             d=json.loads(self.rfile.read(size))
             op=d['op']
             if op=='status':return emit('status',status())
+            if op in ('providers','connect','disconnect','signin','members'):
+                if op=='connect':providers.allow(d['name'])
+                elif op=='disconnect':providers.disconnect(d['name'])
+                elif op=='members':providers.council(d['names'])
+                elif op=='signin':
+                    typed=providers.signin(d['name'])
+                    return emit('signin',dict(name=d['name'],command=typed))
+                return emit('providers',dict(rows=providers.found(),council=providers.council()))
             if op=='interrupt':
-                if e.streaming.interrupt():
+                if providers.interrupt() or e.streaming.interrupt():
                     return emit('log','Cancellation requested. Model remains loaded.')
                 return emit('log','No active generation. Use Stop & unload to interrupt loading or a sandbox task.')
             if op=='answer':
@@ -150,6 +173,7 @@ class Console(BaseHTTPRequestHandler):
                     council.run(name,d['goal'],emit,lambda:load('deepseek','Autonomous'),ask_owner(emit))
                 elif op=='chat':
                     load(k,mode)
+                    providers.remember(k)
                     st.talk(name,d['goal'],mode=='Autonomous',emit)
                 elif op=='files':
                     emit('files',sorted(st.scan(root)))
@@ -339,6 +363,8 @@ def main():
             return five.run(a.target)
         if selected=='auto' and not any(e.ready(k) for k in e.catalog if k!='deepseek' and not k.startswith('helper-')):
             if e.ready('deepseek'):selected='deepseek'
+            elif any(r['state']=='ready' and (r['kind']=='account' or r['models']) for r in providers.found()):
+                print('No model downloaded: an AI app on this computer can answer instead. Pick it in the console.')
             else:selected=install('auto')
         if selected!='auto' and not e.ready(selected):
             if selected=='deepseek':raise SystemExit('Run Download-671B first. No automatic 185 GB transfer.')
