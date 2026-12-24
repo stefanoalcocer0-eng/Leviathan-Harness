@@ -174,7 +174,10 @@ class Console(BaseHTTPRequestHandler):
                 elif op=='chat':
                     load(k,mode)
                     providers.remember(k)
-                    st.talk(name,d['goal'],mode=='Autonomous',emit)
+                    if mode=='Autonomous' and e.active.get('tools'):
+                        import agent
+                        agent.run(name,d['goal'],emit)
+                    else:st.talk(name,d['goal'],mode=='Autonomous',emit)
                 elif op=='files':
                     emit('files',sorted(st.scan(root)))
                     emit('history',st.history(name))
@@ -210,9 +213,48 @@ class Console(BaseHTTPRequestHandler):
             logging.exception('Console action failed')
             emit('error',str(err))
 
+def missing():
+    """Tuned models this computer should have, does not have yet, and has disk space for."""
+    h=e.hardware()
+    room=h['disk']-3
+    out=[]
+    for k in e.tuned(h):
+        size=e.catalog[k]['size']/e.G
+        if not e.ready(k) and size<room:
+            out.append(k)
+            room-=size
+    return out
+
+def fetch_rest(names):
+    """Download in the background while the console is in use. Partial files resume at the next start."""
+    try:
+        for k in names:e.download(k)
+    except InterruptedError:e.message('Qwen download paused. It continues at the next start.')
+    except Exception as err:
+        logging.exception('Background download failed')
+        e.message('Qwen download stopped: '+str(err)[:160]+'. It continues at the next start.')
+
+def bring(usable):
+    """Fetch the two Qwen 27B models. Waits for the first only when nothing else could answer."""
+    names=missing()
+    if not names:return
+    print(f"Downloading {len(names)} Qwen 27B model(s), {sum(e.catalog[k]['size'] for k in names)/1e9:.1f} GB in total. "
+          'Their built-in refusals were removed by third parties. To skip this, set "qwen27" to false in config.json.',flush=True)
+    if not usable():
+        try:e.download(names[0])
+        except (OSError,ValueError) as err:return print('Qwen 27B download failed:',err)
+        names=names[1:]
+    if names:threading.Thread(target=fetch_rest,args=(names,),daemon=True).start()
+
 def install(k):
     h=e.hardware()
-    if k=='auto':k=e.select()
+    if k=='auto':
+        pair=missing()
+        if pair:
+            e.runtime(True)
+            for k in pair:e.download(k)
+            return pair[0]
+        k=e.select()
     e.runtime(not e.cfg['cpu_only'] and h['available']>e.cfg['reserve_vram_mib']+768)
     e.download(k)
     return k
@@ -337,6 +379,10 @@ def main():
         st.save(dest,st.scan(src))
         return print('Imported to',dest)
     if a.action=='download':
+        if a.name=='qwen27':
+            for k in e.catalog:
+                if e.catalog[k].get('tuned'):e.download(k)
+            return
         k=a.name if a.name!='auto' else e.select()
         e.download(k)
         if k=='deepseek':
@@ -361,7 +407,9 @@ def main():
         if a.target:
             import five
             return five.run(a.target)
-        if selected=='auto' and not any(e.ready(k) for k in e.catalog if k!='deepseek' and not k.startswith('helper-')):
+        def local():return any(e.ready(k) for k in e.catalog if k!='deepseek' and not k.startswith('helper-'))
+        if selected=='auto':bring(lambda:local() or e.ready('deepseek') or any(r['state']=='ready' and (r['kind']=='account' or r['models']) for r in providers.found()))
+        if selected=='auto' and not local():
             if e.ready('deepseek'):selected='deepseek'
             elif any(r['state']=='ready' and (r['kind']=='account' or r['models']) for r in providers.found()):
                 print('No model downloaded: an AI app on this computer can answer instead. Pick it in the console.')

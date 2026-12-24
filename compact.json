@@ -168,5 +168,41 @@
         }
       }
     ]
+  },
+  "qwen27-fast": {
+    "repo": "kelsey1337/Ternary-Bonsai-2.5-27B-Uncensored-MTP-GGUF",
+    "sha": "ad67f3e0770aefcdac514848ee3595d7edcdf7ad",
+    "license": "apache-2.0",
+    "params": 27,
+    "kv_kib_per_token": 64,
+    "trial": true,
+    "tuned": "fast",
+    "files": [
+      {
+        "rfilename": "Ternary-Bonsai-2.5-27B-Uncensored-Q2_0-mtp.gguf",
+        "size": 7912178944,
+        "lfs": {
+          "sha256": "6b321b5604ad32bcffe45c220f5926d51a9f5367eeb512b15f19ce63eb8ca386"
+        }
+      }
+    ]
+  },
+  "qwen27-sharp": {
+    "repo": "0bserverx/Qwen3.8-27B-Heretic-GSQ-RCO-GGUF",
+    "sha": "1b65f1eb296b08113e89b43d8ab634c6b555bf98",
+    "license": "apache-2.0",
+    "params": 27,
+    "kv_kib_per_token": 64,
+    "trial": true,
+    "tuned": "sharp",
+    "files": [
+      {
+        "rfilename": "RVN-Qwen3.8-27B-Heretic-GSQ-RCO-IQ2_S-mtp.gguf",
+        "size": 9734424000,
+        "lfs": {
+          "sha256": "1fb42e2771d64115fe47882db29af7529cf6802ba5c87d881ccf5783048d18c2"
+        }
+      }
+    ]
   }
 }

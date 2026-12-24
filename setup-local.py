@@ -8,19 +8,21 @@ def main():
     helpers=json.loads(Path('helpers.json').read_text())
     small=[helpers[x] for x in ('scout','coder','review')]
     team=small+[helpers['qwen4']]
+    pair=[r for r in json.loads(Path('compact.json').read_text()).values() if r.get('tuned')]
     options=[
         ('Main PC | DeepSeek 671B',[deep],['download','deepseek']),
         ('Second PC | Three small assistants',small,['--helpers','small-download']),
         ('Second PC | Small assistants and Qwen4',team,['--helpers','download']),
         ('All five models on this PC',team+[deep],['--helpers','bundle']),
-        ('Original automatic standalone model selection',[],['install'])]
+        ('Original automatic standalone model selection',[],['install']),
+        ('Two Qwen 27B models without refusals | NVIDIA card with 12 GB or more',pair,['download','qwen27'])]
     destination=Path(os.getenv('FORGE_MODELS','state/models')).expanduser().resolve()
     print('Leviathan v9 | local setup\nModel directory',destination)
     for i,(name,rows,args) in enumerate(options,1):
         total=sum(f['size'] for r in rows for f in r['files'])
         print(i,name,('%.2f GB weights'%(total/1e9)) if total else 'size varies')
-    choice=input('Select 1-5 or Enter to quit: ').strip()
-    if choice not in ('1','2','3','4','5'):return
+    choice=input('Select 1-6 or Enter to quit: ').strip()
+    if choice not in ('1','2','3','4','5','6'):return
     label,rows,args=options[int(choice)-1]
     destination.mkdir(exist_ok=True,parents=True)
     missing=0

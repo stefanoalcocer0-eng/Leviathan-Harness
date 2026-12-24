@@ -101,7 +101,7 @@ for row in json.loads((ROOT/'research/survey.json').read_text()):
 for compact_name,entry in json.loads((ROOT/'compact.json').read_text()).items():
     add(compact_name,entry,entry['params'],entry['files'])
     # Trial entries have not been run with the pinned runtime, so they are never chosen automatically.
-    catalog[compact_name].update(kv=entry['kv_kib_per_token'],trial=entry['trial'])
+    catalog[compact_name].update(kv=entry['kv_kib_per_token'],trial=entry['trial'],tuned=entry.get('tuned'))
 # KiB of f16 KV per token, from each model's published config.json (layers x KV heads x head size x 4 bytes).
 for coder_size,kib in (('0.5',12),('1.5',28),('3',36),('7',56),('14',192),('32',256)):
     for key in catalog:
@@ -115,8 +115,26 @@ def paths(name):
 def ready(name):
     return all(p.is_file() and p.stat().st_size==f['size'] for p,f in zip(paths(name),catalog[name]['files']))
 
+# MiB beside the weights: scratch buffers and the draft head's own context, then room for the desktop. Estimates.
+SCRATCH,SPARE=700,512
+def window(name,vram):
+    """Largest context that keeps a tuned model wholly on the graphics card, or 0."""
+    room=vram-SPARE-SCRATCH-catalog[name]['size']/1024**2
+    # 8-bit KV takes a little over half of the f16 figure.
+    return next((c for c in (32768,16384,8192) if catalog[name]['kv']*.55*c/1024<=room),0)
+
+def tuned(h):
+    """The two Qwen 27B models that come with Leviathan, for NVIDIA cards with about 12 GB or more."""
+    if cfg['cpu_only'] or not cfg.get('qwen27',True) or h['vram']<11500 or h['ram']<SMALL:return []
+    return [k for k,v in catalog.items() if v.get('tuned')]
+
+THINK=('Intelligence','Extreme') # Styles where the tuned models reason before they answer.
 def select(mode='Balanced',installed=False):
     h=hardware()
+    if installed and mode!='Low memory':
+        pair=[k for k in tuned(h) if ready(k) and window(k,h['available'])]
+        pair.sort(key=lambda k:(catalog[k]['tuned']=='sharp')!=(mode in THINK))
+        if pair:return pair[0]
     gpu=0 if cfg['cpu_only'] else max(0,h['available']-cfg['reserve_vram_mib'])/1024
     small=h['ram']<SMALL
     budget=max(0,h['free']-reserve_ram(h['ram'])-(0 if small else 1.25))+gpu
@@ -309,13 +327,19 @@ def settings(name,mode):
         # Keep the largest window that fits, rather than refusing to load.
         room=h['free']-reserve_ram(h['ram'])
         while ctx>2048 and footprint(name,ctx)>room:ctx//=2
+    if cuda and catalog[name].get('tuned'):
+        # Whole model on the card, bigger prompt batches, and the draft head stored inside the file.
+        # Every drafted token is checked by the full model. The saved states live in system RAM.
+        return dict(name=name,ctx=window(name,h['available']) or 8192,threads=cfg['threads'] or max(1,h['threads']-1 if h['threads']>4 else h['threads']),
+                    batch=2048,micro=512,kv='q8_0',flash='on',layers='auto',cache=0,temp=.7,reserve=SPARE,tools=True,think=mode in THINK,
+                    extra=['--no-mmproj','--spec-type','draft-mtp','--spec-draft-n-max',3,'--ctx-checkpoints',8])
     return dict(name=name,ctx=ctx,threads=cfg['threads'] or max(1,h['threads']-1 if h['threads']>4 else h['threads']),
                 batch=256,micro=128,kv='q8_0',
                 flash='on',layers='auto' if cuda else 0,cache=0,temp=cfg['temperature'],
                 extra=['--ctx-checkpoints',2] if small else [])
 
 def stop():
-    global proc
+    global proc,_gpu_sample
     p=proc
     if p and p.poll() is None:
         try:
@@ -324,6 +348,7 @@ def stop():
         except (OSError,subprocess.TimeoutExpired):
             if p.poll() is None:p.kill()
             p.wait()
+    if p:_gpu_sample=None # The next model must see the memory this one gave back.
     if proc is p:proc=None
 
 atexit.register(stop)
@@ -361,7 +386,7 @@ def start(s):
     if h['free']<keep+1:raise MemoryError('Close other apps before loading')
     need=footprint(name,s['ctx']) if small else catalog[name]['size']/G+1
     if name!='deepseek' and need > h['free']-keep+(
-        max(0,h['available']-cfg['reserve_vram_mib']-s['cache'])/1024 if cuda else 0):
+        max(0,h['available']-s.get('reserve',cfg['reserve_vram_mib'])-s['cache'])/1024 if cuda else 0):
         raise MemoryError('Model exceeds reserved budget')
     binary=runtime(cuda)
     # Inherited LLAMA_ARG_* values could silently switch on server tools or remote binding.
@@ -378,7 +403,7 @@ def start(s):
     args=[binary,'-m',paths(name)[0],'--host','127.0.0.1','--port','17842','--offline','--no-ui','-np',1,
           '--load-mode','mmap','--cache-ram',0,'-c',s['ctx'],'-t',s['threads'],'-b',s['batch'],'-ub',s['micro'],
           '-ctk',s['kv'],'-ctv',s['kv'],'-fa',s['flash'],'-ngl',s['layers'],'--alias','forge']
-    if cuda and name!='deepseek':args+=['--fit','on','--fit-target',cfg['reserve_vram_mib']+s['cache']]
+    if cuda and name!='deepseek':args+=['--fit','on','--fit-target',s.get('reserve',cfg['reserve_vram_mib'])+s['cache']]
     if name=='deepseek' or s['cache']:args+=['--cpu-moe','--no-repack']
     if s['cache']:args+=['--moe-cache-mib',s['cache']]
     if name=='deepseek':
@@ -410,7 +435,14 @@ def start(s):
         stop()
         raise
 
-def generate(messages,emit,limit=None,seed=42,sections=None):
+def sampling(s,agent=False):
+    """Settings from the Qwen3.8 model card. Its presence penalty is left out for agents, because code repeats names."""
+    row=dict(temperature=1.,top_p=.95,top_k=20,min_p=0) if s['think'] else dict(temperature=.7,top_p=.8,top_k=20,min_p=0)
+    if not s['think'] and not agent:row['presence_penalty']=1.5
+    return dict(row,chat_template_kwargs=dict(enable_thinking=s['think']))
+
+def generate(messages,emit,limit=None,seed=42,sections=None,tools=None,calls=None):
+    """Stream one reply. With tools, requested calls are added to the list `calls`; nothing is run here."""
     if active.get('provider'):
         import providers
         return providers.generate(messages,emit,limit,seed)
@@ -419,6 +451,11 @@ def generate(messages,emit,limit=None,seed=42,sections=None):
     metrics={}
     body=dict(model='forge',messages=messages,temperature=active['temp'],seed=seed,stream=True,
               stream_options={'include_usage':True},max_tokens=limit or min(cfg['max_tokens'],active['ctx']//2))
+    if active.get('tools'):
+        body.update(sampling(active,bool(tools)))
+        if active['think']:body['max_tokens']=max(body['max_tokens'],active['ctx']//4)
+    if tools:body['tools']=tools
+    partial={}
     large=active['name']=='deepseek'
     if large:
         import deep
@@ -460,6 +497,10 @@ def generate(messages,emit,limit=None,seed=42,sections=None):
                 if d.get('content'):
                     answer+=d['content']
                     emit('text',d['content'])
+                for c in d.get('tool_calls') or []:
+                    row=partial.setdefault(c.get('index',0),dict(id='',name='',arguments=''))
+                    row['id']=c.get('id') or row['id']
+                    for k in ('name','arguments'):row[k]+=(c.get('function') or {}).get(k) or ''
     if not complete:raise RuntimeError('Incomplete generation. No partial edit applied.')
     metrics['elapsed']=time.monotonic()-begin
     if large:
@@ -478,5 +519,6 @@ def generate(messages,emit,limit=None,seed=42,sections=None):
         warning=deep.draft_warning(metrics)
         if warning:emit('log',warning)
     emit('metrics',metrics)
-    if not answer:raise ValueError('No final answer. Increase token budget or context.')
+    if calls is not None:calls+=[partial[i] for i in sorted(partial)]
+    if not answer and not partial:raise ValueError('No final answer. Increase token budget or context.')
     return answer,metrics

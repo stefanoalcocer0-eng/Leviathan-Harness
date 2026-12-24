@@ -103,3 +103,10 @@ Iteration 10, console redesign and AI accounts:
 - providers.py finds Claude Code, Codex, Ollama and LM Studio. Accounts need the owner's consent, run with tools off in an empty folder, and get the prompt through standard input. Requests that look like they hold a secret are not sent. Ollama cloud models are left out.
 - Checked: 129 tests with stand-in apps, and a full click-through in Chromium with scripted replies. One short real message to Claude Code confirmed its options and reply format. Not checked: Codex, Ollama and LM Studio for real, the sign-in window, Windows, frame rate on a real graphics card.
 - First start no longer downloads a model when a usable AI app is found.
+
+Iteration 11, two Qwen 27B models and a tool agent:
+- compact.json pins qwen27-fast and qwen27-sharp (field `tuned`), both abliterated by third parties at the owner's request. engine.tuned() offers them on NVIDIA cards with about 12 GB or more; forge.bring() fetches them at first start, in the background when something else can already answer. `"qwen27": false` turns this off.
+- engine.settings(): whole model on the card, embedded MTP drafting, 8-bit KV, context from free VRAM (engine.window, an estimate). Freed VRAM is now re-read after unloading a model.
+- agent.py: tool loop on an in-memory copy. Commands run only in the Docker sandbox. Leviathan reruns the tests when the model claims to be done.
+- measure.py: extra drafting candidates for these two models only.
+- Not checked: either model on a real card, real speed, real memory use, Windows, real Docker. File headers were read; no weights were downloaded.

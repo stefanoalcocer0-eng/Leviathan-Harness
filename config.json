@@ -13,6 +13,7 @@
   "council_full_edit": false,
   "council_second_opinion": "auto",
   "learn": false,
+  "qwen27": true,
   "deepseek": {
     "context": 2048,
     "reasoning_tokens": 512,

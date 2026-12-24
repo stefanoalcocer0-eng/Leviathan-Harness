@@ -10,7 +10,7 @@ import engine as e, studio as st, edits as patches, witness, combine, learn, pro
 
 # Different training origins make different mistakes more often than two sizes of one family.
 FAMILIES=[('coder',('coder','helper-coder','moe30','next80')),('distilled',('r1mini','r1small')),
-          ('general',('qwen35','qwen9','oss20','dev24','tern'))]
+          ('general',('qwen35','qwen9','oss20','dev24','tern','qwen27'))]
 TRIES=2
 HISTORY='council.jsonl'
 

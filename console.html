@@ -131,7 +131,7 @@ const keep={get(k,v){try{return localStorage.getItem('lev-'+k)??v}catch{return v
 const body=document.body.classList
 let staged=null,started=false,activeProject,ctx=0,model='auto',mode='Ask',styleName='Balanced',last={},answers=null,busy=false,rows=[],members=[],asking='',view='changes'
 const cloud=()=>model.startsWith('provider:')
-const nice=m=>{if(m==='auto')return 'Automatic';if(!m.startsWith('provider:'))return m==='deepseek'?'DeepSeek 671B':m
+const nice=m=>{if(m==='auto')return 'Automatic';if(!m.startsWith('provider:'))return {deepseek:'DeepSeek 671B','qwen27-fast':'Qwen 27B Fast','qwen27-sharp':'Qwen 27B Sharp'}[m]||m
  const [,id,...rest]=m.split(':'),name=rows.find(r=>r.id===id)?.name||{claude:'Claude',codex:'ChatGPT',ollama:'Ollama',lmstudio:'LM Studio'}[id],x=rest.join(':');return x?name+' · '+x:name}
 
 /* ---------- Controls ---------- */

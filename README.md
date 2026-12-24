@@ -12,6 +12,8 @@ A local coding assistant that makes several small AI models work as a team, with
 - It suggests tests for bugs yours would miss. You tick the ones to keep.
 - Edits are only staged. Nothing is saved until you apply it.
 
+**[Two Qwen 27B models come with it](QWEN27.md)** on PCs with a 12 GB NVIDIA card such as the RTX 4070 Ti. The first start downloads both, 17.6 GB in total, and checks them. They use agent tools in Build mode and built-in drafting for speed. Third parties removed their refusals, so read that page first. Set `"qwen27": false` in config.json to skip them.
+
 **Use the AI you already have.** Open **Choose your AI** in the console. Leviathan looks for these on your computer, and needs no API key:
 - **Claude** through [Claude Code](https://code.claude.com/docs/en/setup), or **ChatGPT** through [Codex](https://developers.openai.com/codex/cli). You sign in inside their own app. Leviathan starts that unmodified app, sends your request and reads the reply. It never sees your password, key or token.
 - **Ollama** and **LM Studio** models that run on your computer.
@@ -60,6 +62,7 @@ Run these from the extracted folder. Linux users can replace start.cmd with sh s
 | start.cmd report | Summarize your local 671B sessions |
 | start.cmd import "C:\dev\example" | Copy supported project text into a new managed project |
 | start.cmd docker | Pull the default Python Linux image for sandbox checks |
+| start.cmd download qwen27 | Fetch the two Qwen 27B models, 17.6 GB |
 | start.cmd list | Display smaller alternatives and licenses |
 | start.cmd install moe30-q3_k_m | Optional Qwen3-Coder 30B-A3B, 14.71 GB |
 | start.cmd serve moe30-q3_k_m | Use the alternative explicitly |
